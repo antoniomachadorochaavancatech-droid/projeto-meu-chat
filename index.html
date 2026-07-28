@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Meu Chat em Tempo Real</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h3>💬 Meus Chats</h3>
+        <input type="text" id="username" placeholder="Seu nome..." />
+      </div>
+
+      <div class="create-room-box">
+        <h4>Criar Nova Sala</h4>
+        <input type="text" id="new-room-name" placeholder="Nome do chat..." />
+        
+        <label for="new-room-avatar-file" class="file-label">
+          📁 Escolher Foto do Dispositivo
+        </label>
+        <input type="file" id="new-room-avatar-file" accept="image/png, image/jpeg, image/webp" />
+        <span id="file-name-preview" class="file-preview-text">Nenhuma foto selecionada</span>
+
+        <button id="create-room-btn">Criar Chat</button>
+      </div>
+
+      <div class="rooms-list-title">Salas Disponíveis:</div>
+      <div id="rooms-list" class="rooms-list"></div>
+    </aside>
+
+    <main class="chat-area">
+      
+      <div id="welcome-screen" class="welcome-screen">
+        <h3>Selecione ou crie um chat no menu lateral para começar!</h3>
+      </div>
+
+      <div id="chat-screen" class="chat-screen hidden">
+        
+        <div class="chat-header">
+          <div class="chat-header-info">
+            <img id="current-room-img" src="" alt="Foto do Chat" class="chat-avatar" />
+            <h3 id="current-room-title">Nome da Sala</h3>
+          </div>
+          
+          <div class="chat-header-actions">
+            <button id="edit-avatar-btn" class="btn-secondary">⚙️ Ajustar Foto</button>
+            <button id="leave-room-btn" class="btn-danger">Excluir / Sair</button>
+          </div>
+        </div>
+
+        <div id="chat-box" class="chat-box"></div>
+
+        <div class="input-area">
+          <input type="text" id="message" placeholder="Digite sua mensagem..." />
+          <button id="send-btn">Enviar</button>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <div id="crop-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h3>Ajustar Foto do Chat</h3>
+      <p class="modal-subtitle">Arraste a foto e ajuste o zoom para centralizar:</p>
+      
+      <div class="modal-inputs">
+        <label for="modal-file-input" class="file-label">📁 Escolher Outra Foto</label>
+        <input type="file" id="modal-file-input" accept="image/png, image/jpeg, image/webp" />
+      </div>
+
+      <div class="crop-viewport" id="crop-viewport">
+        <img id="crop-image" src="" alt="Ajuste de Imagem" draggable="false" />
+      </div>
+
+      <div class="zoom-controls">
+        <span>🔍 Zoom:</span>
+        <input type="range" id="zoom-range" min="0.5" max="2.5" step="0.05" value="1" />
+      </div>
+
+      <div class="modal-buttons">
+        <button id="cancel-crop-btn" class="btn-secondary">Cancelar</button>
+        <button id="save-crop-btn" class="btn-primary">Salvar Ajuste</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
